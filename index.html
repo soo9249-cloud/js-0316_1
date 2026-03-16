@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Summer Cool Light 계산기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="calculator-page">
+    <section class="calculator" role="application" aria-label="계산기">
+      <header class="calculator__header">
+        <h1 class="calculator__title">계산기</h1>
+      </header>
+
+      <!-- 화면: 스크린 리더가 현재 입력/결과를 읽을 수 있도록 aria-live 사용 -->
+      <div class="calculator__display-wrapper">
+        <output
+          class="calculator__display"
+          id="display"
+          aria-live="polite"
+          aria-label="계산 결과 표시"
+        >0</output>
+      </div>
+
+      <div class="calculator__buttons">
+        <!-- 숫자 버튼 (0~9) -->
+        <button type="button" class="calculator__btn calculator__btn--number" data-value="7" aria-label="7">7</button>
+        <button type="button" class="calculator__btn calculator__btn--number" data-value="8" aria-label="8">8</button>
+        <button type="button" class="calculator__btn calculator__btn--number" data-value="9" aria-label="9">9</button>
+        <button type="button" class="calculator__btn calculator__btn--operator" data-operator="÷" aria-label="나누기">÷</button>
+
+        <button type="button" class="calculator__btn calculator__btn--number" data-value="4" aria-label="4">4</button>
+        <button type="button" class="calculator__btn calculator__btn--number" data-value="5" aria-label="5">5</button>
+        <button type="button" class="calculator__btn calculator__btn--number" data-value="6" aria-label="6">6</button>
+        <button type="button" class="calculator__btn calculator__btn--operator" data-operator="×" aria-label="곱하기">×</button>
+
+        <button type="button" class="calculator__btn calculator__btn--number" data-value="1" aria-label="1">1</button>
+        <button type="button" class="calculator__btn calculator__btn--number" data-value="2" aria-label="2">2</button>
+        <button type="button" class="calculator__btn calculator__btn--number" data-value="3" aria-label="3">3</button>
+        <button type="button" class="calculator__btn calculator__btn--operator" data-operator="−" aria-label="빼기">−</button>
+
+        <button type="button" class="calculator__btn calculator__btn--number" data-value="0" aria-label="0">0</button>
+        <button type="button" class="calculator__btn calculator__btn--decimal" data-value="." aria-label="소수점">.</button>
+        <button type="button" class="calculator__btn calculator__btn--equals" id="btn-equals" aria-label="계산 결과">=</button>
+        <button type="button" class="calculator__btn calculator__btn--operator" data-operator="+" aria-label="더하기">+</button>
+
+        <button type="button" class="calculator__btn calculator__btn--clear" id="btn-clear" aria-label="초기화">C</button>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

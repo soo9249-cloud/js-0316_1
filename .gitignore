@@ -1,0 +1,24 @@
+# 의존성 (npx serve 등 사용 시 생성되는 디렉터리)
+node_modules/
+
+# OS 생성 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 에디터/IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.sublime-*
+
+# 로그 및 임시 파일
+*.log
+*.tmp
+*.temp
+.cache/
+
+# 로컬 설정 (비밀 등 포함 가능성)
+.env
+.env.local
+*.local

@@ -1,0 +1,177 @@
+/* ============================================
+   Summer Cool Light 계산기 - 디자인 토큰
+   채도 낮은 파스텔 톤 유지
+   ============================================ */
+:root {
+  /* 배경 */
+  --color-bg: #FDFBF7;
+  /* 숫자 버튼 */
+  --color-btn-number: #D1E8FF;
+  --color-btn-number-hover: #b8d9f5;
+  /* 연산자 버튼 */
+  --color-btn-operator: #B2DFDB;
+  --color-btn-operator-hover: #9ed0cc;
+  /* 소수점/기능 버튼 */
+  --color-btn-decimal: #E6E6FA;
+  --color-btn-equals: #B2DFDB;
+  --color-btn-clear: #FFD1DC;
+  --color-btn-clear-hover: #f0bcc8;
+  /* 텍스트 */
+  --color-text: #4A4A4A;
+  --color-text-muted: #6B6B6B;
+  /* 글래스모피즘 */
+  --border-glass: rgba(255, 255, 255, 0.5);
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.06);
+  --shadow-glow: 0 4px 16px rgba(180, 200, 220, 0.35);
+  /* 타이포그래피 */
+  --font-primary: 'Quicksand', 'Nunito', sans-serif;
+  /* 애니메이션 */
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-btn: all 0.3s var(--ease-smooth);
+  --radius-btn: 24px;
+  --radius-container: 28px;
+}
+
+/* --------------------------------------------
+   레이아웃: 페이지 중앙 정렬
+   -------------------------------------------- */
+.calculator-page {
+  min-height: 100vh;
+  background: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  font-family: var(--font-primary);
+  color: var(--color-text);
+}
+
+/* --------------------------------------------
+   계산기 컨테이너 (글래스모피즘)
+   -------------------------------------------- */
+.calculator {
+  width: 100%;
+  max-width: 320px;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-container);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.calculator__header {
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.calculator__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0;
+}
+
+/* --------------------------------------------
+   디스플레이 영역
+   -------------------------------------------- */
+.calculator__display-wrapper {
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.25rem;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--border-glass);
+  border-radius: 16px;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.calculator__display {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-align: right;
+  word-break: break-all;
+  width: 100%;
+  line-height: 1.3;
+}
+
+/* --------------------------------------------
+   버튼 그리드 (4열)
+   -------------------------------------------- */
+.calculator__buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+/* 공통 버튼 스타일 */
+.calculator__btn {
+  aspect-ratio: 1;
+  border: none;
+  border-radius: var(--radius-btn);
+  font-family: var(--font-primary);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: var(--transition-btn);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.calculator__btn:hover {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-glow);
+}
+
+.calculator__btn:active {
+  transform: scale(0.95);
+}
+
+/* 숫자 버튼 */
+.calculator__btn--number {
+  background: var(--color-btn-number);
+}
+
+.calculator__btn--number:hover {
+  background: var(--color-btn-number-hover);
+}
+
+/* 연산자 버튼 */
+.calculator__btn--operator {
+  background: var(--color-btn-operator);
+}
+
+.calculator__btn--operator:hover {
+  background: var(--color-btn-operator-hover);
+}
+
+/* 소수점 */
+.calculator__btn--decimal {
+  background: var(--color-btn-decimal);
+}
+
+/* 등호(계산) */
+.calculator__btn--equals {
+  background: var(--color-btn-equals);
+}
+
+/* 초기화(C) */
+.calculator__btn--clear {
+  grid-column: span 4;
+  aspect-ratio: auto;
+  height: 52px;
+  background: var(--color-btn-clear);
+}
+
+.calculator__btn--clear:hover {
+  background: var(--color-btn-clear-hover);
+}
+
+/* 포커스 시 접근성 개선 */
+.calculator__btn:focus-visible {
+  outline: 2px solid var(--color-text-muted);
+  outline-offset: 2px;
+}

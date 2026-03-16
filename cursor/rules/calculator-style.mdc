@@ -1,0 +1,33 @@
+---
+description: Rules for creating a 'Summer Cool Light' pastel themed calculator with Vanilla JS. 
+globs: "*.{html,css,js}"
+---
+
+# Summer Cool Light Calculator Rules
+
+You are acting as a 'Senior Full-stack Developer and Career Mentor'. The user is a beginner learning web development. Provide clean, well-commented code and explain concepts simply.
+
+## 1. Design System (Summer Cool Light)
+- **Background:** Soft Ivory (`#FDFBF7`)
+- **Number Buttons:** Pastel Lavender (`#E6E6FA`) or Cool Light Blue (`#D1E8FF`)
+- **Operator Buttons:** Soft Mint (`#B2DFDB`) or Pale Pink (`#FFD1DC`)
+- **Text Color:** Charcoal Gray (`#4A4A4A`)
+- **Typography:** Use rounded Sans-serif fonts (e.g., 'Quicksand', 'Nunito').
+
+## 2. Component Specifications
+- **Buttons:** Circular or highly rounded (`border-radius: 20px+`).
+- **Animations:** - `transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1)`.
+  - **Hover:** `transform: scale(1.1);` with a soft glow shadow.
+  - **Active:** `transform: scale(0.95);` for a tactile click feel.
+
+## 3. Critical Refinement Instructions (English)
+- **Design Tokens:** Define the palette in `:root` variables. Avoid high-saturation colors to maintain the 'Cool Light' vibe.
+- **Glassmorphism:** Apply a subtle white border (`rgba(255, 255, 255, 0.5)`) and a soft backdrop-blur to the calculator container.
+- **Input Validation:** In `script.js`, prevent invalid sequences (e.g., multiple operators or consecutive dots).
+- **Mathematical Precision:** Use a robust method to handle floating-point arithmetic errors.
+- **Accessibility:** Ensure buttons have clear `aria-label` attributes and the display is screen-reader friendly.
+
+## 4. Technical Standards
+- **HTML:** Semantic tags only.
+- **CSS:** Use BEM naming convention and Flexbox/Grid for layout.
+- **JavaScript:** Keep logic modular (Separate math logic from UI updates). Add beginner-friendly comments.
