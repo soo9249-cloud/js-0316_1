@@ -52,44 +52,53 @@ git commit -m "변경 내용 요약"
 
 ---
 
-## 3단계: 원격 저장소(GitHub 등) 만들고 연결
+## 3단계: GitHub 연동 (원격 저장소 연결)
 
-### A. GitHub에서 새 저장소 만들기
+### ① GitHub에서 새 저장소 만들기
 
 1. [GitHub](https://github.com) 로그인
 2. 우측 상단 **+** → **New repository**
-3. Repository name: 예) `js-calculator`
-4. **Create repository** 클릭 (README, .gitignore 추가 안 해도 됨)
+3. **Repository name** 입력 (예: `js-calculator`)
+4. **Public** 선택
+5. **"Add a README file" 등 체크하지 말고** 그대로 **Create repository** 클릭
 
-### B. 로컬과 원격 연결
+(로컬에 이미 코드가 있으므로 빈 저장소로 만듭니다.)
 
-GitHub 저장소 생성 후 나오는 주소를 사용합니다.  
-(HTTPS 예: `https://github.com/사용자명/js-calculator.git`)
+### ② 로컬과 GitHub 연결 후 푸시
 
-```bash
+GitHub 저장소 페이지에 나오는 주소를 사용합니다.  
+예: `https://github.com/soo9249-cloud/js-calculator.git`
+
+**PowerShell에서:**
+
+```powershell
 cd c:\dev\js-0316_1
 
-# 원격 저장소 주소 등록 (이름은 보통 origin)
-git remote add origin https://github.com/사용자명/js-calculator.git
+# 원격 저장소 등록 (한 번만)
+git remote add origin https://github.com/사용자명/저장소이름.git
 
-# 첫 푸시 (기본 브랜치가 main인 경우)
-git branch -M main
-git push -u origin main
+# 현재 브랜치가 master이면 그대로 푸시 (또는 main으로 바꾸려면 아래 주석 참고)
+git push -u origin master
 ```
 
-- `git push` 시 GitHub **로그인(또는 토큰)** 이 필요합니다.
-- 비밀번호 대신 **Personal Access Token** 사용을 권장합니다.  
-  GitHub → Settings → Developer settings → Personal access tokens 에서 생성.
+- **사용자명/저장소이름**을 본인 GitHub 사용자명과 방금 만든 저장소 이름으로 바꾸세요.
+- GitHub 기본 브랜치가 `main`이라면, 푸시 전에 `git branch -M main` 실행 후 `git push -u origin main` 해도 됩니다.
 
-### C. 이미 커밋이 있는 저장소에 연결할 때
+### ③ 푸시 시 로그인
 
-원격에 README 등이 이미 있으면:
+- **HTTPS**로 푸시하면 GitHub **사용자명** + **비밀번호** 대신 **Personal Access Token** 입력이 필요합니다.
+- 토큰 생성: GitHub → 우측 상단 프로필 → **Settings** → 왼쪽 맨 아래 **Developer settings** → **Personal access tokens** → **Tokens (classic)** → **Generate new token**.  
+  권한에서 `repo` 체크 후 생성한 토큰을 비밀번호 자리에 붙여넣으면 됩니다.
 
-```bash
+### ④ 이미 원격에 파일이 있을 때 (README 등 추가한 경우)
+
+```powershell
 git pull origin main --allow-unrelated-histories
-# 충돌 없으면
+# 충돌 해결 후
 git push -u origin main
 ```
+
+(원격 기본 브랜치가 `main`인 경우. `master`면 `main`을 `master`로 바꿔서 실행.)
 
 ---
 

@@ -250,6 +250,9 @@
     const str = String(result);
     updateDisplay(str.length > 12 ? result.toExponential(6) : str);
     state.lastResult = result;
+    if (typeof result === 'number' && result > 100) {
+      fireworkPlay();
+    }
   }
 
   function onClearClick() {
@@ -277,6 +280,99 @@
 
     document.getElementById('btn-equals').addEventListener('click', onEqualsClick);
     document.getElementById('btn-clear').addEventListener('click', onClearClick);
+  }
+
+  /* ========== 7. 다크 모드 토글 ========== */
+  const THEME_KEY = 'calculator-theme';
+  const themeToggleEl = document.getElementById('theme-toggle');
+
+  function getPreferredTheme() {
+    try {
+      return localStorage.getItem(THEME_KEY) || 'light';
+    } catch (_) {
+      return 'light';
+    }
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.removeAttribute('data-theme');
+    if (theme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch (_) {}
+  }
+
+  function toggleTheme() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    applyTheme(isDark ? 'light' : 'dark');
+  }
+
+  applyTheme(getPreferredTheme());
+  if (themeToggleEl) {
+    themeToggleEl.addEventListener('click', toggleTheme);
+  }
+
+  /* ========== 8. 폭죽 효과 (결과 > 100일 때) ========== */
+  function fireworkPlay() {
+    const canvas = document.getElementById('firework-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const colors = ['#FFD1DC', '#B2DFDB', '#D1E8FF', '#E6E6FA', '#FFE4B5', '#98FB98'];
+    const particleCount = 120;
+    const particles = [];
+    const centerX = canvas.width / 2;
+    const centerY = canvas.height / 2;
+
+    for (let i = 0; i < particleCount; i++) {
+      const angle = (Math.PI * 2 * i) / particleCount + Math.random() * 0.5;
+      const speed = 4 + Math.random() * 8;
+      particles.push({
+        x: centerX,
+        y: centerY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 2,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        size: 3 + Math.random() * 4,
+        life: 1,
+        decay: 0.012 + Math.random() * 0.01
+      });
+    }
+
+    let animationId = null;
+
+    function tick() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let allDead = true;
+      particles.forEach(function (p) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.15;
+        p.vx *= 0.98;
+        p.vy *= 0.98;
+        p.life -= p.decay;
+        if (p.life > 0) {
+          allDead = false;
+          ctx.globalAlpha = p.life;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+      ctx.globalAlpha = 1;
+      if (!allDead) {
+        animationId = requestAnimationFrame(tick);
+      }
+    }
+
+    tick();
   }
 
   bindEvents();
